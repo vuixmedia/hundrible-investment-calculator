@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hundrible Investment Calculator</title>
+  <style>
+    :root {
+      --primary: #00ad68;
+      --bg: #f4f8f6;
+      --text: #222;
+      --card-bg: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      width: 100%;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #00925a;
+    }
+
+    .result {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <img src="Hundrible-logo.svg" alt="Hundrible Logo" style="display: block; margin: 0 auto 1rem; width: 50px;" />
+    <h1>Hundrible Investment Calculator</h1>
+    <label for="amount">Initial Investment ($)</label>
+    <input type="number" id="amount" placeholder="Enter amount" />
+
+    <label for="rate">Annual Return Rate (%)</label>
+    <input type="number" id="rate" placeholder="e.g. 8" />
+
+    <label for="years">Years</label>
+    <input type="number" id="years" placeholder="e.g. 10" />
+
+    <button onclick="calculateInvestment()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <footer>Powered by <strong><a href="www.hundrible.com">Hundrible</a></strong></footer>
+  </div>
+
+  <script>
+    function calculateInvestment() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const rate = parseFloat(document.getElementById('rate').value) / 100;
+      const years = parseFloat(document.getElementById('years').value);
+
+      if (isNaN(amount) || isNaN(rate) || isNaN(years)) {
+        document.getElementById('result').innerText = 'Please enter valid numbers.';
+        return;
+      }
+
+      const futureValue = amount * Math.pow(1 + rate, years);
+      document.getElementById('result').innerText =
+        `Future Value: $${futureValue.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
