@@ -1,135 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hundrible Investment Calculator</title>
-  <style>
-    :root {
-      --primary: #00ad68;
-      --bg: #f4f8f6;
-      --text: #222;
-      --card-bg: #fff;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hundrible Investment Calculator</title>
 
-    * {
-      box-sizing: border-box;
-      font-family: "Inter", sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .calculator {
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-      padding: 2rem;
-      width: 100%;
-      max-width: 400px;
-    }
-
-    h1 {
-      text-align: center;
-      color: var(--primary);
-      margin-bottom: 1.5rem;
-      font-size: 1.6rem;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-    }
-
-    input {
-      width: 100%;
-      padding: 0.75rem;
-      margin-bottom: 1.25rem;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 1rem;
-    }
-
-    button {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.8rem;
-      width: 100%;
-      font-size: 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: 0.3s ease;
-    }
-
-    button:hover {
-      background: #00925a;
-    }
-
-    .result {
-      margin-top: 1.5rem;
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: bold;
-      color: var(--primary);
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      color: #666;
-    }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="calculator">
-    <img src="Hundrible-logo.svg" alt="Hundrible Logo" style="display: block; margin: 0 auto 1rem; width: 50px;" />
-    <h1>Hundrible Investment Calculator</h1>
-    <label for="amount">Initial Investment ($)</label>
-    <input type="number" id="amount" placeholder="Enter amount" />
-
-    <label for="rate">Annual Return Rate (%)</label>
-    <input type="number" id="rate" placeholder="e.g. 8" />
-
-    <label for="years">Years</label>
-    <input type="number" id="years" placeholder="e.g. 10" />
-
-    <button onclick="calculateInvestment()">Calculate</button>
-
-    <div class="result" id="result"></div>
-
-    <footer>Powered by <strong><a href="www.hundrible.com">Hundrible</a></strong></footer>
-  </div>
-
-  <script>
-    function calculateInvestment() {
-      const amount = parseFloat(document.getElementById('amount').value);
-      const rate = parseFloat(document.getElementById('rate').value) / 100;
-      const years = parseFloat(document.getElementById('years').value);
-
-      if (isNaN(amount) || isNaN(rate) || isNaN(years)) {
-        document.getElementById('result').innerText = 'Please enter valid numbers.';
-        return;
+    <style>
+      :root {
+        --primary: #00ad68;
+        --bg: #f4f8f6;
+        --text: #222;
+        --card-bg: #fff;
+        --input-bg: #fff;
+        --border: #ddd;
       }
 
-      const futureValue = amount * Math.pow(1 + rate, years);
-      document.getElementById('result').innerText =
-        `Future Value: $${futureValue.toFixed(2)}`;
-    }
-  </script>
-</body>
+      [data-theme="dark"] {
+        --bg: #1a1a1a;
+        --text: #f2f2f2;
+        --card-bg: #242424;
+        --input-bg: #2c2c2c;
+        --border: #444;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        padding: 2rem;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      .calculator {
+        background: var(--card-bg);
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+        padding: 2rem;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        transition: background 0.3s;
+      }
+
+      h1 {
+        text-align: center;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1.25rem;
+        border: 1px solid var(--border);
+        background: var(--input-bg);
+        color: var(--text);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: 0.2s;
+      }
+
+      input:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 173, 104, 0.15);
+      }
+
+      button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 1rem;
+        width: 100%;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        font-weight: 600;
+      }
+
+      button:hover {
+        background: #00925a;
+      }
+
+      .result {
+        margin-top: 1.5rem;
+        text-align: center;
+        font-size: 1.35rem;
+        font-weight: bold;
+        color: var(--primary);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .explanation {
+        text-align: center;
+        color: #888;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: #666;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* Dark mode toggle */
+      .theme-toggle {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .switch {
+        position: relative;
+        width: 50px;
+        height: 26px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        border-radius: 20px;
+        transition: 0.4s;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: 0.4s;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(24px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="calculator">
+      <!-- Dark mode switch -->
+      <div class="theme-toggle">
+        <label class="switch">
+          <input type="checkbox" id="themeSwitch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <img
+        src="Hundrible-logo.svg"
+        alt="Hundrible Logo"
+        style="display: block; margin: 0 auto 1rem; width: 55px"
+      />
+
+      <h1>Investment Calculator</h1>
+
+      <label for="amount">Initial Investment ($)</label>
+      <input type="number" id="amount" placeholder="1000" />
+
+      <label for="monthly">Monthly Contribution ($)</label>
+      <input type="number" id="monthly" placeholder="100" />
+
+      <label for="rate">Annual Return Rate (%)</label>
+      <input type="number" id="rate" placeholder="8" />
+
+      <label for="years">Years</label>
+      <input type="number" id="years" placeholder="10" />
+
+      <button onclick="calculateInvestment()">Calculate</button>
+
+      <div class="result" id="result"></div>
+      <div class="explanation" id="explanation"></div>
+
+      <footer>
+        Powered by
+        <a href="https://www.hundrible.com" target="_blank">Hundrible</a>
+      </footer>
+    </div>
+
+    <script>
+      // Currency formatter
+      function formatCurrency(num) {
+        return num.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+        });
+      }
+
+      // Main calculation
+      function calculateInvestment() {
+        const amountInput = document.getElementById("amount").value;
+        const monthlyInput = document.getElementById("monthly").value;
+        const rateInput = document.getElementById("rate").value;
+        const yearsInput = document.getElementById("years").value;
+
+        const resultEl = document.getElementById("result");
+        const explanationEl = document.getElementById("explanation");
+
+        // Required fields validation
+        if (!amountInput || !rateInput || !yearsInput) {
+          resultEl.textContent =
+            "Please fill in Initial Investment, Rate, and Years.";
+          resultEl.style.opacity = 1;
+          explanationEl.textContent = "";
+          return;
+        }
+
+        const amount = parseFloat(amountInput);
+        const monthly = parseFloat(monthlyInput) || 0;
+        const rate = parseFloat(rateInput) / 100;
+        const years = parseFloat(yearsInput);
+
+        // Numerical validation
+        if (
+          isNaN(amount) ||
+          isNaN(rate) ||
+          isNaN(years) ||
+          amount < 0 ||
+          rate < 0 ||
+          years < 0
+        ) {
+          resultEl.textContent = "Please enter valid positive numbers.";
+          resultEl.style.opacity = 1;
+          explanationEl.textContent = "";
+          return;
+        }
+
+        const months = years * 12;
+        const monthlyRate = rate / 12;
+
+        const fvInitial = amount * Math.pow(1 + rate, years);
+
+        const fvMonthly =
+          monthlyRate === 0
+            ? monthly * months
+            : monthly * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+
+        const totalFV = fvInitial + fvMonthly;
+
+        resultEl.textContent = `Future Value: ${formatCurrency(totalFV)}`;
+        resultEl.style.opacity = 1;
+        explanationEl.textContent =
+          "Includes compounding of initial investment + monthly contributions.";
+      }
+
+      // Dark mode toggle
+      const themeSwitch = document.getElementById("themeSwitch");
+      themeSwitch.addEventListener("change", () => {
+        document.documentElement.setAttribute(
+          "data-theme",
+          themeSwitch.checked ? "dark" : "light"
+        );
+      });
+    </script>
+  </body>
 </html>
